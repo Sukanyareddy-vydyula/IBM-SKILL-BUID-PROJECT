@@ -1,0 +1,31 @@
+<!-- userinput/templates/select_theme.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Select Portfolio Theme</title>
+        {% load static %}
+    <link rel="stylesheet" href="{% static 'css/select_theme.css' %}">
+</head>
+<body>
+    <h1>Choose Your Portfolio Theme</h1>
+    <form method="POST">
+        {% csrf_token %}
+        <div class="theme-option">
+            <label>
+                <input type="radio" name="theme" value="theme1" required>
+                <img src="{% static 'images/theme1_preview.png' %}" alt="Theme 1 Preview">
+                <p>Theme 1</p>
+            </label>
+        </div>
+        <div class="theme-option">
+            <label>
+                <input type="radio" name="theme" value="theme2">
+                <img src="{% static 'images/theme2_preview.png' %}" alt="Theme 2 Preview">
+                <p>Theme 2</p>
+            </label>
+        </div>
+        <button type="submit">Generate Portfolio</button>
+    </form>
+</body>
+</html>
